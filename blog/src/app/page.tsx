@@ -1,19 +1,22 @@
 const featuredPosts = [
   {
-    title: "把 AI 助手跑在腾讯云上，这次我终于配顺了",
+    title: "我是怎么在腾讯云服务器上配置 AI 助手的",
     summary:
-      "从服务器、模型授权到消息接入，我把这套个人工作流彻底串起来了。",
+      "用 GPT 授权登录，尽量避开 API Token 计费，把一套个人 AI 工作流真正跑起来。",
     tag: "部署实录",
+    href: "/posts/tencent-cloud-ai-assistant",
   },
   {
     title: "为什么我更喜欢先搭自己的博客，再谈全平台分发",
     summary: "内容有自己的地盘之后，节奏、样式、沉淀感都会完全不一样。",
     tag: "内容运营",
+    href: "#",
   },
   {
     title: "2026 年我的数字工作台，博客、AI、自动化开始连成一体",
     summary: "不是堆工具，而是把输入、处理、输出做成一个长期可复用的系统。",
     tag: "个人系统",
+    href: "#",
   },
 ];
 
@@ -52,14 +55,15 @@ export default function Home() {
 
         <section id="posts" className="mt-20 grid gap-6 md:grid-cols-3">
           {featuredPosts.map((post) => (
-            <article
+            <a
               key={post.title}
-              className="rounded-3xl border border-stone-800 bg-stone-900/70 p-6 shadow-2xl shadow-black/20"
+              href={post.href}
+              className="rounded-3xl border border-stone-800 bg-stone-900/70 p-6 shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:border-emerald-400/40"
             >
               <span className="text-sm text-emerald-300">{post.tag}</span>
               <h2 className="mt-4 text-2xl font-semibold leading-9">{post.title}</h2>
               <p className="mt-4 text-sm leading-7 text-stone-400">{post.summary}</p>
-            </article>
+            </a>
           ))}
         </section>
       </section>
