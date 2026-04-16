@@ -21,7 +21,7 @@ export function getAllPostsMeta(): PostMeta[] {
   const files = fs.readdirSync(postsDirectory);
 
   return files
-    .filter((file) => file.endsWith(".mdx"))
+    .filter((file) => file.endsWith(".mdx") && !file.startsWith("_"))
     .map((file) => {
       const source = fs.readFileSync(path.join(postsDirectory, file), "utf8");
       const { data } = matter(source);

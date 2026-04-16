@@ -1,7 +1,7 @@
 import { getAllPostsMeta } from "@/lib/posts";
 
 export default function Home() {
-  const featuredPosts = getAllPostsMeta().slice(0, 3);
+  const latestPosts = getAllPostsMeta().slice(0, 3);
 
   return (
     <main className="min-h-screen bg-stone-950 text-stone-100">
@@ -35,18 +35,42 @@ export default function Home() {
           </div>
         </div>
 
-        <section id="posts" className="mt-20 grid gap-6 md:grid-cols-3">
-          {featuredPosts.map((post) => (
-            <a
-              key={post.title}
-              href={`/posts/${post.slug}`}
-              className="rounded-3xl border border-stone-800 bg-stone-900/70 p-6 shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:border-emerald-400/40"
-            >
-              <span className="text-sm text-emerald-300">{post.tag}</span>
-              <h2 className="mt-4 text-2xl font-semibold leading-9">{post.title}</h2>
-              <p className="mt-4 text-sm leading-7 text-stone-400">{post.description}</p>
+        <section id="posts" className="mt-20 space-y-8">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-sm uppercase tracking-[0.2em] text-emerald-300/80">Latest posts</p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight">最新文章</h2>
+            </div>
+            <a href="/posts" className="text-sm text-stone-400 transition hover:text-emerald-300">
+              查看全部 →
             </a>
-          ))}
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {latestPosts.map((post) => (
+              <a
+                key={post.title}
+                href={`/posts/${post.slug}`}
+                className="rounded-3xl border border-stone-800 bg-stone-900/70 p-6 shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:border-emerald-400/40"
+              >
+                {post.coverImage ? (
+                  <div className="mb-5 overflow-hidden rounded-2xl border border-stone-800 bg-stone-950">
+                    <img
+                      src={post.coverImage}
+                      alt={post.title}
+                      className="h-44 w-full object-cover"
+                    />
+                  </div>
+                ) : null}
+                <div className="flex flex-wrap items-center gap-3 text-sm text-stone-400">
+                  <span className="text-emerald-300">{post.tag}</span>
+                  <span>{post.date}</span>
+                </div>
+                <h2 className="mt-4 text-2xl font-semibold leading-9">{post.title}</h2>
+                <p className="mt-4 text-sm leading-7 text-stone-400">{post.description}</p>
+              </a>
+            ))}
+          </div>
         </section>
       </section>
     </main>
