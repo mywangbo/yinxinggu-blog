@@ -49,6 +49,15 @@ export default async function PostPage({ params }: Params) {
             </h1>
             <p className="text-base text-stone-400">发布于 {post.date} · 银杏谷</p>
             <p className="text-lg leading-8 text-stone-300">{post.description}</p>
+            {post.coverImage ? (
+              <div className="overflow-hidden rounded-3xl border border-stone-800 bg-stone-900">
+                <img
+                  src={post.coverImage}
+                  alt={post.title}
+                  className="h-auto w-full object-cover"
+                />
+              </div>
+            ) : null}
           </div>
 
           <MdxContent source={post.content} />

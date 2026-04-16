@@ -8,6 +8,7 @@ export type PostMeta = {
   date: string;
   tag: string;
   slug: string;
+  coverImage?: string;
 };
 
 export type Post = PostMeta & {

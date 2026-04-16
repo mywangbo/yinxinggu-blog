@@ -11,6 +11,7 @@ description: "文章摘要"
 date: "2026-04-16"
 tag: "分类"
 slug: "english-slug"
+coverImage: "/images/example-cover.jpg"
 ---
 
 这里写正文。
@@ -21,3 +22,4 @@ slug: "english-slug"
 - 文件名建议和 `slug` 保持一致，方便管理
 - 发布后文章地址会是：`/posts/<slug>`
 - 支持标准 Markdown 语法，也支持 MDX
+- `coverImage` 可选，支持站内路径或完整图片 URL

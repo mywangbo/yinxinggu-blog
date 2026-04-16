@@ -23,6 +23,15 @@ export default function PostsPage() {
               href={`/posts/${post.slug}`}
               className="rounded-3xl border border-stone-800 bg-stone-900/70 p-6 transition hover:-translate-y-1 hover:border-emerald-400/40"
             >
+              {post.coverImage ? (
+                <div className="mb-5 overflow-hidden rounded-2xl border border-stone-800 bg-stone-950">
+                  <img
+                    src={post.coverImage}
+                    alt={post.title}
+                    className="h-56 w-full object-cover"
+                  />
+                </div>
+              ) : null}
               <div className="flex flex-wrap items-center gap-3 text-sm text-stone-400">
                 <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-emerald-300">
                   {post.tag}
