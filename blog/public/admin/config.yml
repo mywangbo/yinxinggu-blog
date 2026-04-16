@@ -1,0 +1,34 @@
+backend:
+  name: test-repo
+
+local_backend: true
+
+media_folder: "public/images"
+public_folder: "/images"
+
+site_url: "https://yinxinggu.com"
+display_url: "https://yinxinggu.com"
+logo_url: "/favicon.ico"
+
+collections:
+  - name: "posts"
+    label: "文章"
+    folder: "content/posts"
+    create: true
+    delete: true
+    extension: "mdx"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    identifier_field: "title"
+    summary: "{{title}} · {{date}}"
+    filter:
+      field: "slug"
+      pattern: "^[^_].*"
+    fields:
+      - { label: "标题", name: "title", widget: "string" }
+      - { label: "摘要", name: "description", widget: "text" }
+      - { label: "发布日期", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+      - { label: "分类", name: "tag", widget: "string" }
+      - { label: "Slug", name: "slug", widget: "string", hint: "文章链接，例如 tencent-cloud-ai-assistant" }
+      - { label: "封面图", name: "coverImage", widget: "image", required: false }
+      - { label: "正文", name: "body", widget: "markdown" }
