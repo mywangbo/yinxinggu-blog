@@ -1,26 +1,8 @@
-const featuredPosts = [
-  {
-    title: "我是怎么在腾讯云服务器上配置 AI 助手的",
-    summary:
-      "用 GPT 授权登录，尽量避开 API Token 计费，把一套个人 AI 工作流真正跑起来。",
-    tag: "部署实录",
-    href: "/posts/tencent-cloud-ai-assistant",
-  },
-  {
-    title: "为什么我更喜欢先搭自己的博客，再谈全平台分发",
-    summary: "内容有自己的地盘之后，节奏、样式、沉淀感都会完全不一样。",
-    tag: "内容运营",
-    href: "#",
-  },
-  {
-    title: "2026 年我的数字工作台，博客、AI、自动化开始连成一体",
-    summary: "不是堆工具，而是把输入、处理、输出做成一个长期可复用的系统。",
-    tag: "个人系统",
-    href: "#",
-  },
-];
+import { getAllPostsMeta } from "@/lib/posts";
 
 export default function Home() {
+  const featuredPosts = getAllPostsMeta().slice(0, 3);
+
   return (
     <main className="min-h-screen bg-stone-950 text-stone-100">
       <section className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 py-20 sm:px-10 lg:px-16">
@@ -39,7 +21,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col gap-4 sm:flex-row">
             <a
-              href="#posts"
+              href="/posts"
               className="inline-flex items-center justify-center rounded-full bg-emerald-400 px-6 py-3 font-medium text-stone-950 transition hover:bg-emerald-300"
             >
               看看文章
@@ -57,12 +39,12 @@ export default function Home() {
           {featuredPosts.map((post) => (
             <a
               key={post.title}
-              href={post.href}
+              href={`/posts/${post.slug}`}
               className="rounded-3xl border border-stone-800 bg-stone-900/70 p-6 shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:border-emerald-400/40"
             >
               <span className="text-sm text-emerald-300">{post.tag}</span>
               <h2 className="mt-4 text-2xl font-semibold leading-9">{post.title}</h2>
-              <p className="mt-4 text-sm leading-7 text-stone-400">{post.summary}</p>
+              <p className="mt-4 text-sm leading-7 text-stone-400">{post.description}</p>
             </a>
           ))}
         </section>
